@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanju – RGB Showcase</title>
+<style>
+  body{
+    background:#0d0d0d;
+    color:#fff;
+    font-family:"Segoe UI", Roboto, sans-serif;
+    margin:0;
+    padding:20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:100vh;
+    -webkit-user-select:none;
+    -moz-user-select:none;
+    -ms-user-select:none;
+    user-select:none;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    top:0;left:0;right:0;bottom:0;
+    background:linear-gradient(270deg,#ff0000,#00ff00,#0000ff,#ff00ff,#00ffff);
+    background-size:800% 800%;
+    z-index:-1;
+    animation:bgMove 15s ease infinite;
+    filter:blur(60px) brightness(0.5);
+  }
+  @keyframes bgMove{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+  }
+
+  h1{
+    text-align:center;
+    font-size:2.2rem;
+    margin-bottom:25px;
+    text-shadow:0 0 20px rgba(255,255,255,0.4);
+  }
+
+  .btn-wrap{
+    display:flex;
+    gap:20px;
+    flex-wrap:wrap;
+    margin-bottom:35px;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:12px;
+    padding:18px 28px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#ff0055,#ff5500);
+    color:white;
+    font-size:20px;
+    text-decoration:none;
+    font-weight:700;
+    box-shadow:0 10px 30px rgba(0,0,0,0.6);
+    transition:transform 0.3s;
+    user-select:none;
+  }
+  .btn:hover{transform:translateY(-6px) scale(1.05);}
+  .insta{background:linear-gradient(135deg,#ff0099,#ff6600);}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+    width:100%;
+    max-width:1100px;
+  }
+
+  .card{
+    background:#1a1a1a;
+    border-radius:20px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 0 25px rgba(0,0,0,0.7);
+    transition:transform 0.4s, box-shadow 0.4s;
+    user-select:none;
+  }
+  .card:hover{
+    transform:translateY(-10px) rotateX(6deg) rotateY(-6deg);
+    box-shadow:0 0 40px rgba(255,255,255,0.3);
+  }
+  .card img{
+    width:100%;
+    display:block;
+  }
+  .caption{
+    padding:16px;
+    font-size:18px;
+    text-align:center;
+  }
+</style>
+</head>
+<body>
+
+<h1>🌈 Sanju’s Latest Videos 🌈</h1>
+
+<div class="btn-wrap">
+  <a class="btn" href="https://www.youtube.com/@zindagiframevlogs" target="_blank">▶️ YouTube</a>
+  <a class="btn insta" href="https://www.instagram.com/sanju.vloglife" target="_blank">📸 Instagram</a>
+</div>
+
+<div class="grid">
+  <a class="card" href="https://youtu.be/6JwdZWqm7Vc" target="_blank">
+    <img src="https://img.youtube.com/vi/6JwdZWqm7Vc/maxresdefault.jpg" alt="Video 1">
+    <div class="caption">Video 1</div>
+  </a>
+  <a class="card" href="https://youtu.be/IDO-sLAnY-k" target="_blank">
+    <img src="https://img.youtube.com/vi/IDO-sLAnY-k/maxresdefault.jpg" alt="Video 2">
+    <div class="caption">Video 2</div>
+  </a>
+  <a class="card" href="https://youtu.be/21_U2Cv_hL8" target="_blank">
+    <img src="https://img.youtube.com/vi/21_U2Cv_hL8/maxresdefault.jpg" alt="Video 3">
+    <div class="caption">Video 3</div>
+  </a>
+  <a class="card" href="https://youtu.be/iW-jjSQ5PWA" target="_blank">
+    <img src="https://img.youtube.com/vi/iW-jjSQ5PWA/maxresdefault.jpg" alt="Video 4">
+    <div class="caption">Video 4</div>
+  </a>
+  <a class="card" href="https://youtu.be/aiusP550mBM?si=ElCziCXi_hXbKo-X" target="_blank">
+    <img src="https://img.youtube.com/vi/aiusP550mBM/maxresdefault.jpg" alt="Video 5">
+    <div class="caption">Video 5</div>
+  </a>
+  <a class="card" href="https://youtu.be/GCpwoLry4R0?si=nXSknnY27unHlEAk" target="_blank">
+    <img src="https://img.youtube.com/vi/GCpwoLry4R0/maxresdefault.jpg" alt="Video 6">
+    <div class="caption">Video 6</div>
+  </a>
+</div>
+
+<script>
+function playVoiceAndOpenLink(txt, url){
+  if(!('speechSynthesis' in window)){
+    window.open(url, '_blank');
+    return;
+  }
+  const utter = new SpeechSynthesisUtterance(txt);
+  utter.lang = 'hi-IN';
+  utter.rate = 0.9;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+  window.open(url, '_blank');
+}
+
+// Buttons with separate voices
+document.querySelectorAll('.btn').forEach(btn => {
+  btn.addEventListener('click', function(e){
+    e.preventDefault();
+    let text = this.classList.contains('insta') ? 
+               'धन्यवाद! Instagram खुल गया' : 
+               'धन्यवाद! YouTube खुल गया';
+    playVoiceAndOpenLink(text, this.href);
+  });
+});
+
+// Video thumbnails voice
+document.querySelectorAll('.card').forEach(card => {
+  card.addEventListener('click', function(e){
+    e.preventDefault();
+    playVoiceAndOpenLink('धन्यवाद! वीडियो खुल रहा है', this.href);
+  });
+});
+
+// Copy protection
+document.addEventListener('contextmenu', e => e.preventDefault());
+document.addEventListener('keydown', e => {
+  if(e.ctrlKey && ['c','x','u'].includes(e.key.toLowerCase())) e.preventDefault();
+});
+</script>
+</body>
+</html>
+
+<!-- Footer -->
+<footer style="margin-top:50px; text-align:center; font-size:16px; color:#fff; opacity:0.8;">
+  📧 Email: 
+  <a href="mailto:vidnix.pro@gmail.com" style="color:#ff6600; text-decoration:none;"
+     onmouseover="this.style.color='#ff0099'" onmouseout="this.style.color='#ff6600'">
+    vidnix.pro@gmail.com
+  </a>
+  <br>
+  📱 Mobile: <span style="color:#ff6600;">+91 62304*****</span>
+</footer>
